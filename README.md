@@ -61,6 +61,15 @@ audit for 1875 theorem declarations, 271 of them required by name, including the
 - Lean checks the statements as written. Their match with the Kiselev–Zlatoš question (equation, H^α norm, notion of
   solution, parameter range) was checked against the paper by the agents; see `research/R003-Obukhov-Critical/README.md` §17.
 
+**Smoother data: Kiselev–Zlatoš Theorem 1.2 (a known result, added 25 December 2026)**
+- For every s > α and every datum X(0) ∈ H^s there is a global solution in C([0, T]; H^s) for every T, unique in that
+  class (`obukhov_Hs_global`; `KZ_supercritical` in the variables of Kiselev and Zlatoš). They proved this in 2005, and
+  no new mathematics is claimed.
+- The Lean proof follows the H^s estimate of their Proposition 2.1 but uses `KZ_critical` in place of their §§3–5. So it
+  depends on the global result above and is not an independent check of it.
+- For s < α, Cheskidov, Dai and Palasek (arXiv:2609.26790, Corollary 1.8) proved that blow-up can occur. That result
+  is not formalized here.
+
 **Earlier main result: nonnegative coordinates far out give a unique global solution**
 - Suppose the datum has nonnegative coordinates arbitrarily far out: for every N there is a K ≥ N with Z_K(0) ≥ 0.
   Then the solution exists for all t ≥ 0 and is unique (`barrier_global`, `barrier_global_unique`). The same holds in
@@ -176,7 +185,7 @@ pipeline on every push (`.github/workflows/lean.yml`).
 | --- | --- |
 | [research/R003-Obukhov-Critical/README.md](research/R003-Obukhov-Critical/README.md) | Full record, stage by stage: statements, proofs, numerics, literature notes |
 | [research/R003-Obukhov-Critical/HANDOFF.md](research/R003-Obukhov-Critical/HANDOFF.md) | Summary of verified results, limitations and next steps |
-| `research/R003-Obukhov-Critical/Obukhov/` | Lean sources (154 modules) |
+| `research/R003-Obukhov-Critical/Obukhov/` | Lean sources (155 modules) |
 | `research/R003-Obukhov-Critical/scripts/` | The axiom audit and five auxiliary audit scripts |
 | `research/R003-Obukhov-Critical/numerics/` | Python experiments and their outputs |
 | `research/R003-Obukhov-Critical/notes/` | Arguments not yet formalized |
@@ -211,6 +220,7 @@ pipeline on every push (`.github/workflows/lean.yml`).
 - **Claude Code with Claude Opus 5.5 (Anthropic)**, working in a Linux cloud container, prepared the survey and wrote
   Stages 1–11 of the project README: the arguments, the Lean proofs and the numerical experiments (Python with NumPy
   and SciPy). It also wrote the reviews in `reviews/`, the verification logs of its own runs, and most of this page.
+  Claude Opus 5.5 also wrote `Obukhov/KZSupercritical.lean` (project README §18).
 - **ChatGPT (Dot and its subagents)** developed and formalized the barrier, valley, exposure and terminal-trace
   results, with their Lean proofs and the paper notes in `notes/`. These are the project README sections from "Stage
   10 independent extension" through "Relative physical tail at the remaining-time scale". Its branches were committed
@@ -242,6 +252,7 @@ pipeline on every push (`.github/workflows/lean.yml`).
 | A Lean statement says what the prose claims | The agents only (project README §5 and the reviews) |
 | The paper proofs in `notes/` and the conditional estimates of Stages 6–10 | The agents only |
 | `KZ_critical` matches the Kiselev–Zlatoš critical question | Claude and ChatGPT (Dot), against the paper (project README §17); no expert yet |
+| `KZ_supercritical` matches Kiselev–Zlatoš Theorem 1.2 | Claude only, against the paper (project README §18) |
 | Literature and novelty comments | The agents only, against the papers they name |
 | Numerical experiments | Not checked independently; scripts and outputs are in `numerics/` |
 
@@ -262,7 +273,7 @@ pipeline on every push (`.github/workflows/lean.yml`).
   - The five auxiliary audit scripts sit at the root of the development repository. Here they are in
     `research/R003-Obukhov-Critical/scripts/`.
   - The extract contains the project as of the merge described in §16 of the project README, plus the 12 Astra files
-    of §17. Other later work in the
+    of §17 and `KZSupercritical.lean` of §18. Other later work in the
     development repository is not included.
 - **Contributing.** The contributor rules are in [AGENTS.md](AGENTS.md).
 - **License and citation.** The license is Apache-2.0 ([LICENSE](LICENSE)). To cite this work, see [CITATION.cff](CITATION.cff).

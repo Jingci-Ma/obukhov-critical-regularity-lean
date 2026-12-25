@@ -188,7 +188,9 @@ run_cmd do
     ``Obukhov.extend_of_cofinal_terminal_return_budget,
     ``Obukhov.extend_of_cofinal_quiet_terminal_cuts,
     ``Obukhov.nonextendible_cold_terminal_cut_round_trip,
-    ``Obukhov.cold_receiver_alone_does_not_bound_effective_excess]
+    ``Obukhov.cold_receiver_alone_does_not_bound_effective_excess,
+    ``Obukhov.hs_energy_le, ``Obukhov.hs_weighted_bound, ``Obukhov.hs_persist,
+    ``Obukhov.KZ_supercritical, ``Obukhov.obukhov_Hs_global]
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let env ← getEnv
   let mut checked := #[]
