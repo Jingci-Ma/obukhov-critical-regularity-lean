@@ -43,9 +43,10 @@ coordinates were already known to give global solutions; the difficulty lies in 
 
 Lean checks every result in this section, with Lean 4.24.0 and Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`.
 No proof uses `sorry`, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`. GitHub Actions checks
-this on every push to this repository, and the badge at the top shows the latest result. These Lean sources passed
-it here on 11 December 2026: the source scan, a build with warnings treated as errors (2697 jobs) and the axiom
-audit for 1875 theorem declarations, 271 of them required by name, including the global result below.
+this on every push to this repository, and the badge at the top shows the latest result. The Lean
+sources of 11 December 2026, which include the global result below, passed the source scan, a build with warnings
+treated as errors (2697 jobs) and the axiom audit for 1875 theorem declarations, 271 of them required by name. The
+file added on 25 December 2026 brings the names required to 276; the Actions history has the current counts.
 
 **Global well-posedness for all critical data (added 11 December 2026)**
 - For every λ > 1 and α > 0 and every datum X(0) ∈ H^α there is a solution that is a Kiselev–Zlatoš solution in
