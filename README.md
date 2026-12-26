@@ -23,8 +23,8 @@ arXiv:math/0507129) asked whether every datum in H^α gives a global solution. C
 endpoint as open in their September 2026 preprint (Remark 1.9(iv)).
 
 In a preprint dated December 14, 2026, Dai and Yang ([arXiv:2612.22930](https://arxiv.org/abs/2612.22930)) proved global
-H¹ regularity for a broader class of initial data. The result here, merged on December 11, 2026, corresponds, up to
-rescaling, to the H¹ case of their Corollary 1.2, and was obtained independently.
+H¹ regularity for a broader class of initial data. The result here corresponds, up to rescaling, to the H¹ case of
+their Corollary 1.2, and was obtained independently.
 
 With Z_n = N_n^α X_n the model becomes
 
