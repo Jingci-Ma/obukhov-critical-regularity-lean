@@ -22,6 +22,10 @@ Its critical space is H^α, with ‖X‖²_{H^α} = Σ_{n≥1} N_n^{2α} X_n². 
 arXiv:math/0507129) asked whether every datum in H^α gives a global solution. Cheskidov, Dai, and Palasek listed the
 endpoint as open in their September 2026 preprint (Remark 1.9(iv)).
 
+In a preprint dated December 14, 2026, Dai and Yang ([arXiv:2612.22930](https://arxiv.org/abs/2612.22930)) proved global
+H¹ regularity for a broader class of initial data. The result here, merged on December 11, 2026, corresponds, up to
+rescaling, to the H¹ case of their Corollary 1.2, and was obtained independently.
+
 With Z_n = N_n^α X_n the model becomes
 
 Z_n' = μ Z_{n+1}² − Z_{n−1} Z_n,  n ≥ 1,  Z_0 = 0,  on ℓ², with μ = λ^{−2α} ∈ (0, 1).
