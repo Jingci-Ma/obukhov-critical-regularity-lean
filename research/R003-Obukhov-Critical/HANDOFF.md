@@ -12,6 +12,9 @@ Lean that every H^α datum has a unique global solution, for every λ > 1 and α
 (`Obukhov.Astra.KZ_critical`). This is a Lean-verified proof of a statement matching the KZ05
 question; it has not yet been reviewed by experts. See README §17.
 
+**Update 2026-12-25:** `Obukhov/KZSupercritical.lean` adds Kiselev–Zlatoš Theorem 1.2 (s > α), a known result, deduced from
+`KZ_critical` and an H^s estimate (`KZ_supercritical`, `obukhov_Hs_global`). See README §18.
+
 **Next steps.** A sketch of the Astra argument is in `notes/AstraGlobalSketch.md`. Have it and the proof read by a mathematician,
 and compare it with KZ05 and CDP26. The rest of this file describes the state before §17.
 
@@ -229,7 +232,7 @@ The items below were written before README §17. Item 0 (Review of 2026-12-11) i
 1. Runs whose length grows slowly with position. The tower-type constant C_L suggests a log-type growth condition might still close.
 2. A Lyapunov functional adapted to the travelling front seen in the numerics.
 3. The c_0 version of the question. A global c_0 theory would imply the H^α result.
-4. Formalize Kiselev–Zlatoš Theorem 1.2 (s > α) as an infrastructure benchmark.
+4. (Done, README §18, using `KZ_critical`) Formalize Kiselev–Zlatoš Theorem 1.2 (s > α) as an infrastructure benchmark. A proof that follows KZ05 §§3–5 and does not use `KZ_critical` is still open.
 5. After a stronger statement exists, contact Cheskidov, Dai or Palasek.
 
 ## Repository notes

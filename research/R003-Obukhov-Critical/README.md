@@ -117,7 +117,7 @@ Scripts: `numerics/obuk.py` (RK45 Galerkin truncation, energy Σμ^k Z_k² conse
   1. Runs of length growing slowly with position (L(k) → ∞ slowly). The tower-type constants C_L suggest a log-type growth condition might still close.
   2. A Lyapunov functional that captures the front: a weighted sum over runs.
   3. The c_0 version of the question.
-  4. Formalize KZ05's s > α theorem as a benchmark of the infrastructure.
+  4. Formalize KZ05's s > α theorem as a benchmark of the infrastructure. (Done later, using §17; see §18.)
 - **Who to contact once a stronger statement exists:** A. Cheskidov, M. Dai, S. Palasek (CDP26); A. Kiselev, A. Zlatoš (KZ05).
 
 ## 5. Verification record
@@ -1591,3 +1591,27 @@ On 2026-12-11 Jingci Ma ran OpenAI Codex (model 6.3 Astra) on top of the termina
 **Verification.** Executed in a Linux cloud container with Lean 4.24.0 and Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` built from source, before the files were copied here (that run was on the development branch, and its log is not included here): `lake --wfail build` passed, and `scripts/AuditAxioms.lean` passed; `global_critical`, `wellposed_critical` and `KZ_critical` depend only on `propext`, `Classical.choice` and `Quot.sound`. In this repository, GitHub Actions on the commit that adds the files passed the source scan, `lake --wfail build` (2697 jobs) and the axiom audit for 1875 theorem declarations, 271 of them required by name.
 
 **What is not done.** No mathematician has read the Astra argument. A step-by-step sketch written by Claude from the Lean source, with each step mapped to its Lean lemma, is in [`notes/AstraGlobalSketch.md`](notes/AstraGlobalSketch.md); it has not been checked by a person. It should be written up and checked against Kiselev–Zlatoš and Cheskidov–Dai–Palasek by experts before it is described as a solution of their question. Sections 0–16 are kept as written; where they say the question is open, they describe the state before this section.
+
+## 18. Supercritical data: Kiselev–Zlatoš Theorem 1.2 in Lean (written 2026-12-12, added here 2026-12-25)
+
+This section formalizes a known result. **A. Kiselev and A. Zlatoš, "On discrete models of the Euler equation", IMRN 2005, arXiv:math/0507129, Theorem 1.2** proves that the inviscid Obukhov model is globally well posed in H^s for s above the critical exponent. The Lean proof is in [`Obukhov/KZSupercritical.lean`](Obukhov/KZSupercritical.lean). It was written by Claude (Anthropic, model Claude Opus 5.5) on 2026-12-12. No new mathematics is claimed.
+
+| Regularity of the datum | Result | Source | Status here |
+| --- | --- | --- | --- |
+| s > α | global well-posedness | KZ05, Thm 1.2 | formalized here (`KZ_supercritical`, `obukhov_Hs_global`) |
+| s = α | global existence and uniqueness | §17 | main result (`Obukhov.Astra.KZ_critical`) |
+| s < α | blow-up can occur | CDP26 (arXiv:2609.26790), Cor. 1.8 | not formalized |
+
+**Statements.**
+- `Obukhov.KZ_supercritical`: for ρ > 1 (KZ05's λ) and σ > 1 (KZ05's s; their critical exponent is 1), every X0 with Σ ρ^{2σ(k+1)} X0_k² < ∞ has a solution X with X(0) = X0 that is in C([0,T]; H^σ) and satisfies every coordinate equation on every [0,T] (`KZSolHs`). Any other such global solution with the same datum equals X for t ≥ 0.
+- `Obukhov.obukhov_Hs_global`: the same with N_k = λ^k, ρ = λ^α (λ > 1, α > 0), data with Σ λ^{2s(k+1)} X0_k² < ∞ and s > α. Here `KZSolHs (λ^α) (s/α)` is the class C([0,T]; H^s), because (λ^α)^{(s/α)(k+1)} = λ^{s(k+1)} (`hs_weight_lam`).
+- Conventions are those of §1 and §17: KZ05's u_j is −X_j (Lean index j), their λ is ρ = λ^α, and their weight λ^{2sj} differs from ρ^{2σ(k+1)} by the constant factor ρ^{2σ}.
+
+**Proof, and how it relates to KZ05.** KZ05 Proposition 2.1 gives local well-posedness in H^s and the estimate d/dt ‖u‖²_{H^s} ≤ C (sup_j λ^j |u_j|) ‖u‖²_{H^s}. So the H^s norm stays finite while sup_j λ^j |u_j| stays integrable. Their §§3–5 then rule out blow-up of that supremum by a separate argument about travelling waves. The Lean proof follows Proposition 2.1 and replaces §§3–5 by the critical theorem of §17:
+- `hs_energy_le` is the H^s estimate in the rescaled variables. For a nondecreasing weight 0 ≤ β ≤ 1, the identity d/dt Σ β_k Z_k² = 2Σ (μβ_k − β_{k+1}) Z_k Z_{k+1}² (`inner_wmul_F`, Stage 5) gives Σ β_k Z_k(t)² ≤ e^{2(1+μ)Bt} Σ β_k Z_k(0)² while ‖Z‖ ≤ B. The supremum of |Z_k| is bounded by the critical norm.
+- `hs_weighted_bound` extends this to unbounded nondecreasing weights by truncation. `hs_persist` gets continuity in time in the weighted space from uniform smallness of the tails.
+- `KZ_supercritical` takes the global H^α solution of `KZ_critical`, whose critical norm is bounded on each [0,T], and applies `hs_persist` with the weight ρ^{2(σ−1)(k+1)}. Uniqueness in C([0,T]; H^σ) follows from uniqueness in the larger class C([0,T]; H^α) (`KZSolHs.toKZSol`).
+
+So the Lean theorem depends on the Astra proof of §17. It is not an independent check of it. Formalizing KZ05 §§3–5 would give a proof of Theorem 1.2 that does not use §17; that has not been done.
+
+**Verification.** The file was first built in the private development repository on 2026-12-12 and is copied here unchanged; that log is not included. In this repository, GitHub Actions runs the source scan, `lake --wfail build` and the axiom audit on the commit that adds it. The audit requires `hs_energy_le`, `hs_weighted_bound`, `hs_persist`, `KZ_supercritical` and `obukhov_Hs_global` by name and allows only `propext`, `Classical.choice` and `Quot.sound`.
